@@ -75,12 +75,12 @@ classDiagram
         +operation()
     }
 
-    Client --> ServiceInterface : uses
-    Proxy ..|> ServiceInterface : implements
-    Service ..|> ServiceInterface : implements
-    Proxy o--> Service : realService
+    Client --> ServiceInterface : обращается через интерфейс
+    Proxy ..|> ServiceInterface : реализует интерфейс
+    Service ..|> ServiceInterface : реализует интерфейс
+    Proxy o--> Service : хранит ссылку на реальный объект
 
-    note for Proxy "Stores reference to real service"
+    note for Proxy "Передаёт вызов реальному объекту после проверки доступа"
 ```
 
 ## Учебный пример
